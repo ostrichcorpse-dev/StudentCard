@@ -5,8 +5,126 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:StudentCard"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
+        Title="MainWindow" Height="500" Width="800">
+    <Grid Margin="10,10,10,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!--Заголовок -->
+        <TextBlock 
+            HorizontalAlignment="Center" 
+            TextWrapping="Wrap" 
+            Text="Профиль студента" 
+            VerticalAlignment="Center" 
+            Margin="0,0,0,10" 
+            FontWeight="Bold" FontSize="20"/>
+
+        <!--Основное содержимое-->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая колонка с формами-->
+            <StackPanel>
+
+                <!--Личная информация-->
+                <GroupBox Height="168" 
+                          Header="Личная информация">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="Имя"/>
+                            <Label Content="Фамилия"/>
+                            <Label Content="Возраст"/>
+                            <Label Content="Пол"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Width="187" Margin="0,0,5,0">
+                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+                            <StackPanel Height="15" Orientation="Horizontal">
+                                <RadioButton Content="Мужской" Margin="5,0,5,0" Checked="RadioButton_Checked_1"/>
+                                <RadioButton Content="Женский" Height="48" Margin="5,0,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+                <!--Контакты-->
+                <GroupBox Height="100" 
+                          Header="Контакты">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="Почта"/>
+                            <Label Content="Телефон"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,5,0">
+                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120" />
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+
+
+                <GroupBox Height="70" 
+                          Header="Обучение">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Label Content="Курс"/>
+                            <Label Content="Специализация"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,5,0">
+                            <ComboBox Width="120" HorizontalAlignment="Left">
+                                <Button Content="1"/>
+                                <Button Content="2"/>
+                                <Button Content="3"/>
+                                <Button Content="4"/>
+                            </ComboBox>
+                            <ComboBox Width="120" HorizontalAlignment="Left">
+                                <ComboBoxItem Content="Сети"/>
+                                <ComboBoxItem Content="Программирование"/>
+                                <ComboBoxItem Content="Дизайн"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <Border BorderBrush="Black" BorderThickness="1" Height="305"/>
+                <Button Content="Загрузить фотографию" Click="Button_Click"/>
+            </StackPanel>
+
+            <!-- Правая колонка с фото-->
+        </Grid>
+
+        <!--Кнопки действия-->
+        <Button Content="Сохранить" 
+                HorizontalAlignment="Left" 
+                Grid.Row="2" 
+                VerticalAlignment="Bottom" 
+                Width="200" Height="28" Margin="30,0,0,0"/>
+
+        <Button Content="Очистить" 
+                HorizontalAlignment="Right" 
+                Grid.Row="2" 
+                VerticalAlignment="Bottom"
+                Width="200" Height="28" Margin="0,0,30,0"/>
+
     </Grid>
 </Window>
