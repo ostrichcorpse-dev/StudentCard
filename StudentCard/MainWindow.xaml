@@ -47,12 +47,12 @@
                             <Label Content="Пол"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Width="187" Margin="0,0,5,0">
-                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
-                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
-                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
+                            <TextBox x:Name="txtFirstName" TextWrapping="Wrap" Text="" Width="120"/>
+                            <TextBox x:Name="txtLastName" TextWrapping="Wrap" Text="" Width="120"/>
+                            <TextBox x:Name="txtAge" TextWrapping="Wrap" Text="" Width="120"/>
                             <StackPanel Height="15" Orientation="Horizontal">
-                                <RadioButton Content="Мужской" Margin="5,0,5,0" Checked="RadioButton_Checked_1"/>
-                                <RadioButton Content="Женский" Height="48" Margin="5,0,0,0"/>
+                                <RadioButton x:Name="rbMale" Content="Мужской" Margin="5,0,5,0" />
+                                <RadioButton x:Name="rbFemale" Content="Женский" Height="48" Margin="5,0,0,0"/>
                             </StackPanel>
                         </StackPanel>
                     </Grid>
@@ -71,8 +71,8 @@
                             <Label Content="Телефон"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,5,0">
-                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120"/>
-                            <TextBox TextWrapping="Wrap" Text="TextBox" Width="120" />
+                            <TextBox x:Name="txtEmail" TextWrapping="Wrap" Text="" Width="120"/>
+                            <TextBox x:Name="txtPhone" TextWrapping="Wrap" Text="" Width="120" />
                         </StackPanel>
                     </Grid>
                 </GroupBox>
@@ -90,13 +90,13 @@
                             <Label Content="Специализация"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="0,0,5,0">
-                            <ComboBox Width="120" HorizontalAlignment="Left">
+                            <ComboBox x:Name="cmbCourse" Width="120" HorizontalAlignment="Left">
                                 <Button Content="1"/>
                                 <Button Content="2"/>
                                 <Button Content="3"/>
                                 <Button Content="4"/>
                             </ComboBox>
-                            <ComboBox Width="120" HorizontalAlignment="Left">
+                            <ComboBox x:Name="cmbSpecialization" Width="120" HorizontalAlignment="Left">
                                 <ComboBoxItem Content="Сети"/>
                                 <ComboBoxItem Content="Программирование"/>
                                 <ComboBoxItem Content="Дизайн"/>
@@ -105,12 +105,17 @@
                     </Grid>
                 </GroupBox>
             </StackPanel>
+            
+            <!-- Правая колонка с фото-->
             <StackPanel Grid.Column="1">
-                <Border BorderBrush="Black" BorderThickness="1" Height="305"/>
-                <Button Content="Загрузить фотографию" Click="Button_Click"/>
+                <Border BorderBrush="Black" BorderThickness="1" Height="305">
+                    <Image x:Name="imgPhoto" Stretch="Uniform"/>
+
+                </Border>
+                
+                <Button x:Name="btnLoadPhoto" Content="Загрузить фотографию"/>
             </StackPanel>
 
-            <!-- Правая колонка с фото-->
         </Grid>
 
         <!--Кнопки действия-->
@@ -118,13 +123,15 @@
                 HorizontalAlignment="Left" 
                 Grid.Row="2" 
                 VerticalAlignment="Bottom" 
-                Width="200" Height="28" Margin="30,0,0,0"/>
+                Width="200" Height="28" Margin="30,0,0,0"
+                Click="btnSave_Click"/>
+                
 
         <Button Content="Очистить" 
                 HorizontalAlignment="Right" 
                 Grid.Row="2" 
                 VerticalAlignment="Bottom"
-                Width="200" Height="28" Margin="0,0,30,0"/>
-
+                Width="200" Height="28" Margin="0,0,30,0"
+                Click="btnClear_Click"/>
     </Grid>
 </Window>

@@ -23,21 +23,54 @@ namespace StudentCard
         public MainWindow()
         {
             InitializeComponent();
+            btnLoadPhoto.Click += BtnLoadPhoto_Click;
         }
 
-        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        private void btnClear_Click(object sender, RoutedEventArgs e)
         {
-
+            txtFirstName.Text = string.Empty;
+            txtLastName.Text = string.Empty;
+            txtAge.Text = string.Empty;
+            txtEmail.Text = string.Empty;
+            txtPhone.Text = string.Empty;
+            rbMale.IsChecked = true;
+            rbFemale.IsChecked = false;
+            cmbCourse.SelectedIndex = -1;
+            cmbSpecialization.SelectedIndex = -1;
+            imgPhoto.Source = null;
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void btnSave_Click(object sender, RoutedEventArgs e)
         {
+            if (string.IsNullOrEmpty(txtFirstName.Text) ||
+              string.IsNullOrEmpty(txtLastName.Text))
+            {
+                MessageBox.Show("Заполните обязательные поля!");
+                return;
+            }
 
+            string gender = rbMale.IsChecked == true ? "Мужской" : "Женский";
+            string message =
+               $"Студент: {txtFirstName.Text} {txtLastName.Text}\n" +
+               $"Возраст: {txtAge.Text}\nПол: {gender}\n" +
+               $"Email: {txtEmail.Text}\nТелефон: {txtPhone.Text}\n" +
+               $"Курс: {(cmbCourse.SelectedItem as ComboBoxItem)?.Content}\n" +
+               $"Специализация: {(cmbSpecialization.SelectedItem as ComboBoxItem)?.Content}";
+
+            MessageBox.Show(message, "Данные сохранены");
         }
-
-        private void RadioButton_Checked_1(object sender, RoutedEventArgs e)
+        private void BtnLoadPhoto_Click(object sender, RoutedEventArgs e)
         {
+            var openFileDialog = new Microsoft.Win32.OpenFileDialog();
+            openFileDialog.Filter = "Image files (*.jpg, *.png)|*.jpg;*.png";
 
+            if (openFileDialog.ShowDialog() == true)
+            {
+                imgPhoto.Source = new BitmapImage(new Uri(openFileDialog.FileName));
+            }
         }
+
     }
+
 }
+
